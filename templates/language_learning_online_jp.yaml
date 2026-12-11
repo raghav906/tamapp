@@ -1,0 +1,31 @@
+id: language_learning_online_jp
+name: Online language learning services (Japan)
+geography: Japan
+segment: Paid digital language-learning subscriptions and courses for individual learners
+currency: JPY
+output_unit: bn
+base_year: 2025
+keywords: [language learning, online education, language app, digital courses, Japan]
+tam_definition: Annual consumer spending in Japan on paid online language-learning subscriptions and courses. Excludes free usage, in-person tuition, and general education platforms unless language learning is separately identified.
+primary_method: learner_spend
+inputs:
+  - {id: addressable_learners, label: Addressable online language learners, value: null, low: null, high: null, unit: learners, kind: missing, editable: true, min: 0, max: 100000000, step: 1000, gap: Define active online language learners, target languages, and age range before sourcing.}
+  - {id: paid_conversion_share, label: Paid learner share, value: null, low: null, high: null, unit: share, kind: missing, editable: true, min: 0, max: 1, step: 0.01, gap: Source the share of addressable learners paying for online language-learning services.}
+  - {id: annual_spend_per_paying_learner, label: Annual spend per paying learner, value: null, low: null, high: null, unit: JPY/learner/year, kind: missing, editable: true, min: 0, max: 10000000, step: 1000, gap: Source annual net consumer spend per paying learner, accounting for plan mix and discounts.}
+  - {id: category_revenue, label: Japan online language-learning revenue, value: null, low: null, high: null, unit: JPY/year, kind: missing, editable: true, min: 0, max: 10000000000000, step: 10000000, gap: Find an independent annual estimate limited to paid online language learning in Japan.}
+methods:
+  - id: learner_spend
+    name: Learners × paid conversion × spend
+    approach: Bottom-up annual consumer revenue from the addressable learner population.
+    unit: JPY bn
+    steps:
+      - {id: paying_learners, label: Paying learners, formula: addressable_learners * paid_conversion_share, unit: learners}
+      - {id: tam_bn, label: Annual category spend, formula: paying_learners * annual_spend_per_paying_learner / 1000000000, unit: JPY bn}
+    output: tam_bn
+  - id: category_revenue_crosscheck
+    name: Independent category-revenue cross-check
+    approach: Cross-check against an independently sourced estimate for the same category.
+    unit: JPY bn
+    steps:
+      - {id: tam_bn, label: Annual category revenue, formula: category_revenue / 1000000000, unit: JPY bn}
+    output: tam_bn

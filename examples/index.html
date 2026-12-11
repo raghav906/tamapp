@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAM Agent – sector library</title>
+<meta name="claude:search" content="Hub page for a market-sizing tool showing total addressable market estimates for several service sectors and geographies, each with two methods and a link to an interactive one-page summary with sources and sensitivity. Also called a TAM dashboard or sector comparison.">
+<style>
+/* VOICE: analyst bulletin. IDEA: central-bank bulletin index. PICTURE: comparison bars. COLOUR/TYPE: white, ink, deep teal; Libre Caslon + Inter. LAYOUT: title band, bar chart, card grid. */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap");
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5b6268,#9aa6a8);--line:light-dark(#e3e6e8,#26343a);--acc:light-dark(#0b5d63,#4fb3ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(30px,4vw,46px)/1.08 "Libre Caslon Text",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.bars{margin:28px 0 8px;display:grid;gap:10px}.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.track{background:var(--line);height:22px;border-radius:3px;position:relative}.fill{background:var(--acc);height:100%;border-radius:3px}
+.val{position:absolute;left:calc(var(--w) + 8px);top:1px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.card{border-top:3px solid var(--acc);padding:14px 0}.card h2{font:400 21px/1.2 "Libre Caslon Text",Georgia,serif;margin:4px 0 8px}
+.geo,.meta{color:var(--mute);font-size:13px;margin:4px 0}.big{font-size:34px;font-weight:600;margin:6px 0;font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--mute);font-weight:400}
+.usd{display:block;font-size:13px;color:var(--mute);font-weight:400}.miss{color:#b0475a;font-size:24px}
+.go{display:inline-block;margin-top:8px;color:var(--acc);font-weight:600;text-decoration:none;padding:10px 0}.go:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:28px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main class="band">
+<h1>One engine, three sourced markets</h1>
+<p class="lede">TAM Agent sizes each market twice – from official industry revenue and from an independent demand or workforce build – with every external figure linked and dated. Primary estimates at default assumptions, converted to USD at sourced annual exchange rates.</p>
+<div class="bars"><div class="row"><span>Outsourced commercial janitorial services · United States</span><div class="track"><div class="fill" style="width:74.2%"></div><span class="val" style="--w:74.2%">USD 55.6 bn</span></div></div><div class="row"><span>Contract security guard &amp; patrol services · United States</span><div class="track"><div class="fill" style="width:52.0%"></div><span class="val" style="--w:52.0%">USD 39.0 bn</span></div></div><div class="row"><span>Outsourced staffing &amp; recruitment services · Canada</span><div class="track"><div class="fill" style="width:20.8%"></div><span class="val" style="--w:20.8%">USD 15.6 bn</span></div></div></div>
+<div class="grid"><article class="card"><p class="geo">United States · base 2025 · NAICS 561720</p>
+<h2>Outsourced commercial janitorial services – United States</h2><p class="big">55.6<small> USD bn</small></p>
+<p class="meta">Method A 55.6 · Method B 59.6 · gap 7%<br>P10–P90 (A) 52.2 – 62.8</p><p class="meta">3 of 9 inputs sourced or derived · 0 high-severity flags</p><a class="go" href="janitorial_us_2025.html">Open one-pager →</a></article><article class="card"><p class="geo">United States · base 2025 · NAICS 561612</p>
+<h2>Contract security guard &amp; patrol services – United States</h2><p class="big">39.0<small> USD bn</small></p>
+<p class="meta">Method A 39.0 · Method B 46.1 · gap 17%<br>P10–P90 (A) 38.0 – 40.0</p><p class="meta">3 of 7 inputs sourced or derived · 0 high-severity flags</p><a class="go" href="security_guards_us_2025.html">Open one-pager →</a></article><article class="card"><p class="geo">Canada · base 2025 · NAICS 5613</p>
+<h2>Outsourced staffing &amp; recruitment services – Canada</h2><p class="big">21.8<small> CAD bn</small> <span class="usd">≈ USD 15.6 bn</span></p>
+<p class="meta">Method A 21.8 · Method B 18.0 · gap 19%<br>P10–P90 (A) 21.7 – 22.1</p><p class="meta">7 of 11 inputs sourced or derived · 0 high-severity flags</p><a class="go" href="staffing_canada_2025.html">Open one-pager →</a></article><article class="card"><p class="geo">United States · base 2025 · NAICS 561730</p>
+<h2>Outsourced commercial landscaping services – United States</h2><p class="big miss">Incomplete</p><p class="meta">Missing data blocks both methods – the tool refuses to guess. Shown to demonstrate gap handling.</p><p class="meta">1 of 5 inputs sourced or derived · 5 high-severity flags</p></article></div>
+<p class="note">Generated 2026-12-10. Figures are from the Python engine; each one-pager replays the same formulas in your browser, lets you move the assumptions and checks itself against the engine. No number on these pages was produced by an AI model.</p>
+</main></body></html>

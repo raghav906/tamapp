@@ -1,0 +1,7 @@
+Paste this into the "AI research" tab to try extraction (text adapted from public FRED / EIA pages; check the links):
+
+Source URL: https://fred.stlouisfed.org/series/REVEF56172ALLEST
+Total Revenue for Janitorial Services, All Establishments, Employer Firms. 2022: 72,795 million dollars of janitorial services revenue.
+
+Source URL: https://www.eia.gov/consumption/commercial/data/2018/bc/html/b2.php
+In 2018, total commercial building floorspace was 96,423 million square feet across 5,918 thousand buildings.

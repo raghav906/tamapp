@@ -1,0 +1,31 @@
+id: cybersecurity_software_us
+name: Cybersecurity software (United States)
+geography: United States
+segment: Cybersecurity software sold to US businesses; excludes consulting and managed security services
+currency: USD
+output_unit: bn
+base_year: 2025
+keywords: [cybersecurity, security software, endpoint, identity, cloud security, United States]
+tam_definition: Annual US business spending on cybersecurity software licenses and subscriptions. Keep software-only revenue separate from services, hardware, and consumer products.
+primary_method: organization_spend
+inputs:
+  - {id: addressable_organizations, label: Addressable business organizations, value: null, low: null, high: null, unit: organizations, kind: missing, editable: true, min: 0, max: 100000000, step: 1000, gap: Define organization-size and industry eligibility, then source the organization count.}
+  - {id: annual_spend_per_org, label: Annual cybersecurity software spend per organization, value: null, low: null, high: null, unit: USD/organization/year, kind: missing, editable: true, min: 0, max: 100000000, step: 1000, gap: Source software-only spend and clarify whether the value is mean, median, or weighted average.}
+  - {id: software_revenue, label: US cybersecurity software revenue, value: null, low: null, high: null, unit: USD/year, kind: missing, editable: true, min: 0, max: 1000000000000, step: 1000000, gap: Find an independent estimate of US cybersecurity software revenue excluding services.}
+  - {id: business_share, label: Business software share of category revenue, value: null, low: null, high: null, unit: share, kind: missing, editable: true, min: 0, max: 1, step: 0.01, gap: Source the business-customer share if the category revenue includes consumer sales.}
+methods:
+  - id: organization_spend
+    name: Organizations × annual spend
+    approach: Bottom-up estimate from addressable business organizations and annual software spend.
+    unit: USD bn
+    steps:
+      - {id: tam_bn, label: Addressable annual spend, formula: addressable_organizations * annual_spend_per_org / 1000000000, unit: USD bn}
+    output: tam_bn
+  - id: revenue_share
+    name: Independent revenue cross-check
+    approach: Top-down software-market revenue adjusted to the business segment.
+    unit: USD bn
+    steps:
+      - {id: business_revenue, label: Business cybersecurity software revenue, formula: software_revenue * business_share, unit: USD/year}
+      - {id: tam_bn, label: Addressable revenue, formula: business_revenue / 1000000000, unit: USD bn}
+    output: tam_bn

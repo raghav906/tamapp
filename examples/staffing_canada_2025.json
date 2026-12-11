@@ -1,0 +1,664 @@
+{
+ "template": {
+  "id": "staffing_canada",
+  "name": "Outsourced staffing & recruitment services \u2013 Canada",
+  "service_category": "Staffing and recruitment (temporary staffing, permanent placement, contract staffing)",
+  "naics": "5613 (Employment services, NAICS Canada 2017)",
+  "geography": "Canada",
+  "segment": "Employers buying temporary staffing, permanent placement and contract staffing",
+  "currency": "CAD",
+  "fx_series": "fx",
+  "output_unit": "CAD billion, nominal, per year",
+  "base_year": 2025,
+  "base_year_options": [
+   2024,
+   2025,
+   2026
+  ],
+  "primary_method": "top_down",
+  "keywords": [
+   "staffing",
+   "recruitment",
+   "recruiting",
+   "temp agency",
+   "temporary staffing",
+   "temporary help",
+   "employment services",
+   "placement",
+   "headhunting",
+   "executive search",
+   "contract staffing",
+   "manpower"
+  ],
+  "tam_definition": "Annual spend by employers in Canada on staffing and recruitment services bought from employment services firms (NAICS 5613): temporary staffing, permanent placement and contract staffing, in nominal Canadian dollars of the base year (USD equivalent shown at the annual average exchange rate). Excludes the \"other services\" line, such as HR outsourcing.\n",
+  "research_note": "Inputs researched on 2026-12-10 with an AI assistant using web search; every sourced figure was checked against the linked page. Shows the tool on a non-U.S. geography with its own currency, statistics agency and exchange-rate conversion.\n",
+  "inputs": [
+   {
+    "id": "revenue_2024",
+    "label": "Employment services operating revenue, 2024",
+    "value": 24300,
+    "unit": "CAD million",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Employment services, 2024 (The Daily)",
+     "publisher": "Statistics Canada",
+     "url": "https://www150.statcan.gc.ca/daily-quotidien/251017/dq251017d-eng.htm",
+     "data_date": "Released 2025-10-17",
+     "accessed": "2026-12-10",
+     "quote": "Operating revenue, employment services $24.3 billion 2024"
+    }
+   },
+   {
+    "id": "staffing_share",
+    "label": "Share of sales from temporary staffing + permanent placement & contract staffing",
+    "value": 0.909,
+    "low": 0.9,
+    "high": 0.92,
+    "unit": "share (0-1)",
+    "kind": "derived",
+    "data_year": 2024,
+    "editable": true,
+    "min": 0.7,
+    "max": 1.0,
+    "step": 0.001,
+    "source": {
+     "title": "Employment services in 2024: A turning point in the staffing industry",
+     "publisher": "Statistics Canada",
+     "url": "https://www.statcan.gc.ca/o1/en/app/8602-employment-services-2024-turning-point-staffing-industry",
+     "data_date": "Released 2025-10-17",
+     "accessed": "2026-12-10",
+     "quote": "Temporary staffing services continued to represent the largest portion of total sales, though their share declined slightly to 48.2% in 2024."
+    },
+    "notes": "48.2% temporary staffing + 42.7% permanent placement and contract staffing = 90.9%; the other 9.1% ('other services') is excluded."
+   },
+   {
+    "id": "growth_2025",
+    "label": "Change in operating revenue, 2025",
+    "value": -0.013,
+    "low": -0.02,
+    "high": 0.0,
+    "unit": "per year",
+    "kind": "estimate",
+    "data_year": 2025,
+    "editable": true,
+    "min": -0.1,
+    "max": 0.1,
+    "step": 0.001,
+    "source": {
+     "title": "Softening Canadian labor market hits employment services a second year",
+     "publisher": "Staffing Industry Analysts (reporting Statistics Canada)",
+     "url": "https://www.staffingindustry.com/news/global-daily-news/softening-canadian-labor-market-hits-employment-services-second-year",
+     "data_date": "Statistics Canada release of Oct 2026, as reported",
+     "accessed": "2026-12-10",
+     "quote": "Operating revenue fell 1.3% last year to C$23.89 billion (US$17.45 billion)"
+    },
+    "gap": "The primary Statistics Canada release for 2025 was not retrieved; this is a trade-press report of it."
+   },
+   {
+    "id": "growth_after_2025",
+    "label": "Nominal growth after 2025",
+    "value": 0.0,
+    "low": -0.03,
+    "high": 0.03,
+    "unit": "per year",
+    "kind": "assumption",
+    "editable": true,
+    "min": -0.1,
+    "max": 0.1,
+    "step": 0.0025,
+    "notes": "Only used for base year 2026. Revenue fell in 2024 and 2025 as job vacancies dropped; base case flat."
+   },
+   {
+    "id": "emp_decline_abs",
+    "label": "Fall in employment-services payroll employment, Jan 2023 \u2192 Nov 2024",
+    "value": 26400,
+    "unit": "employees",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Payroll employment, earnings and hours, and job vacancies, December 2024 (The Daily)",
+     "publisher": "Statistics Canada (SEPH)",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250227/dq250227b-eng.htm",
+     "data_date": "Released 2025-02-27",
+     "accessed": "2026-12-10",
+     "quote": "This decline was largely attributable to the employment services industry group (-26,400; -12.4%)."
+    },
+    "notes": "The release gives the change, not the level; the level is worked out in the calculation trail."
+   },
+   {
+    "id": "emp_decline_pct",
+    "label": "Same fall as a percentage",
+    "value": 0.124,
+    "unit": "share (0-1)",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Payroll employment, earnings and hours, and job vacancies, December 2024 (The Daily)",
+     "publisher": "Statistics Canada (SEPH)",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250227/dq250227b-eng.htm",
+     "data_date": "Released 2025-02-27",
+     "accessed": "2026-12-10",
+     "quote": "This decline was largely attributable to the employment services industry group (-26,400; -12.4%)."
+    }
+   },
+   {
+    "id": "hourly_wage_2024",
+    "label": "Average hourly wage, employment services, 2024",
+    "value": 28.28,
+    "unit": "CAD per hour",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Salaries and wages \u2013 Employment services (5613), from Statistics Canada table 14-10-0206-01",
+     "publisher": "Innovation, Science and Economic Development Canada (Canadian Industry Statistics)",
+     "url": "https://ised-isde.canada.ca/app/ixb/cis/salaries-salaires/5613",
+     "data_date": "2024",
+     "accessed": "2026-12-10",
+     "quote": "The average hourly wage paid in this industry is $28.28 an hour for 2024."
+    }
+   },
+   {
+    "id": "annual_hours",
+    "label": "Average paid hours per agency employee per year",
+    "value": 1742,
+    "low": 1500,
+    "high": 1850,
+    "unit": "hours per year",
+    "kind": "estimate",
+    "data_year": 2024,
+    "editable": true,
+    "min": 1000,
+    "max": 2100,
+    "step": 10,
+    "source": {
+     "title": "Payroll employment, earnings and hours, and job vacancies, November 2024",
+     "publisher": "Statistics Canada (SEPH)",
+     "url": "https://www.statcan.gc.ca/o1/en/app/7703-payroll-employment-earnings-and-hours-and-job-vacancies-november-2024",
+     "data_date": "November 2024",
+     "accessed": "2026-12-10",
+     "quote": "In November, average weekly hours worked (33.5 hours) were little changed"
+    },
+    "notes": "Proxy: all-industry average 33.5 h/week \u00d7 52 = 1,742. Agency workers may work fewer hours, hence the lower bound of 1,500."
+   },
+   {
+    "id": "benefits_uplift",
+    "label": "Employer benefits & payroll taxes on top of wages",
+    "value": 1.12,
+    "low": 1.05,
+    "high": 1.2,
+    "unit": "ratio",
+    "kind": "assumption",
+    "editable": true,
+    "min": 1.0,
+    "max": 1.4,
+    "step": 0.01,
+    "notes": "StatCan's expense line includes benefits while the hourly wage does not; this puts them on the same basis.",
+    "gap": "No Canadian source for the benefits loading in staffing firms was retrieved."
+   },
+   {
+    "id": "wages_share_of_expenses",
+    "label": "Salaries, wages, commissions & benefits as share of operating expenses, 2024",
+    "value": 0.537,
+    "unit": "share (0-1)",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Employment services in 2024: A turning point in the staffing industry",
+     "publisher": "Statistics Canada",
+     "url": "https://www.statcan.gc.ca/o1/en/app/8602-employment-services-2024-turning-point-staffing-industry",
+     "data_date": "Released 2025-10-17",
+     "accessed": "2026-12-10"
+    },
+    "notes": "Page states salaries, wages, commissions and benefits were the largest expense category at 53.7% of operating expenses in 2024."
+   },
+   {
+    "id": "expenses_2024",
+    "label": "Employment services operating expenses, 2024",
+    "value": 23200,
+    "unit": "CAD million",
+    "kind": "sourced",
+    "data_year": 2024,
+    "editable": false,
+    "source": {
+     "title": "Employment services, 2024 (The Daily)",
+     "publisher": "Statistics Canada",
+     "url": "https://www150.statcan.gc.ca/daily-quotidien/251017/dq251017d-eng.htm",
+     "data_date": "Released 2025-10-17",
+     "accessed": "2026-12-10",
+     "quote": "Operating expenses in the industry group declined 0.8% to $23.2 billion in 2024"
+    }
+   }
+  ],
+  "series": {
+   "fx": {
+    "label": "CAD per USD, annual average",
+    "unit": "CAD per USD",
+    "extrapolate": "flat",
+    "source": {
+     "title": "Canadian Dollars to U.S. Dollar Spot Exchange Rate (AEXCAUS)",
+     "publisher": "Board of Governors of the Federal Reserve System (via FRED)",
+     "url": "https://fred.stlouisfed.org/series/AEXCAUS",
+     "data_date": "Annual; updated 2026-01-05",
+     "accessed": "2026-12-10"
+    },
+    "annual": {
+     "2022": 1.3014,
+     "2023": 1.3494,
+     "2024": 1.3699,
+     "2025": 1.3973
+    }
+   }
+  },
+  "methods": [
+   {
+    "id": "top_down",
+    "name": "A \u00b7 Supply-side (StatCan industry revenue)",
+    "approach": "top-down",
+    "unit": "CAD billion",
+    "rationale": "Statistics Canada's operating revenue for employment services, restricted to the staffing and recruitment service lines and rolled forward with the reported 2025 change.\n",
+    "steps": [
+     {
+      "id": "staffing_rev_2024",
+      "label": "Staffing & recruitment revenue, 2024",
+      "formula": "revenue_2024 * staffing_share",
+      "unit": "CAD million"
+     },
+     {
+      "id": "growth_factor",
+      "label": "Growth 2024 \u2192 base year",
+      "formula": "(1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)",
+      "unit": "\u00d7"
+     },
+     {
+      "id": "tam_mcad",
+      "label": "TAM in base-year dollars",
+      "formula": "staffing_rev_2024 * growth_factor",
+      "unit": "CAD million"
+     },
+     {
+      "id": "tam",
+      "label": "TAM",
+      "formula": "tam_mcad / 1000",
+      "unit": "CAD billion"
+     }
+    ],
+    "output": "tam"
+   },
+   {
+    "id": "bottom_up",
+    "name": "B \u00b7 Workforce (agency payroll \u00f7 payroll share)",
+    "approach": "bottom-up",
+    "unit": "CAD billion",
+    "rationale": "Starts from the people staffing firms employ (SEPH payroll employment) \u00d7 hours \u00d7 wage, grosses the wage bill up to revenue using the industry's payroll-to-revenue ratio, then keeps the staffing lines. The headcount and wage come from a different survey than Method A. The payroll ratio comes from the same survey, so the two methods are only partly independent.\n",
+    "steps": [
+     {
+      "id": "employees_nov2024",
+      "label": "Payroll employees in employment services, Nov 2024 (level worked out from the reported change)",
+      "formula": "emp_decline_abs / emp_decline_pct - emp_decline_abs",
+      "unit": "employees"
+     },
+     {
+      "id": "wage_bill",
+      "label": "Wage bill incl. benefits, 2024",
+      "formula": "employees_nov2024 * hourly_wage_2024 * annual_hours * benefits_uplift / 1000000",
+      "unit": "CAD million"
+     },
+     {
+      "id": "payroll_share_of_revenue",
+      "label": "Payroll as share of revenue, 2024",
+      "formula": "wages_share_of_expenses * expenses_2024 / revenue_2024",
+      "unit": "share"
+     },
+     {
+      "id": "implied_revenue_2024",
+      "label": "Implied industry revenue, 2024",
+      "formula": "wage_bill / payroll_share_of_revenue",
+      "unit": "CAD million"
+     },
+     {
+      "id": "growth_factor",
+      "label": "Growth 2024 \u2192 base year",
+      "formula": "(1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)",
+      "unit": "\u00d7"
+     },
+     {
+      "id": "tam_mcad",
+      "label": "TAM \u2013 staffing lines, base year",
+      "formula": "implied_revenue_2024 * staffing_share * growth_factor",
+      "unit": "CAD million"
+     },
+     {
+      "id": "tam",
+      "label": "TAM",
+      "formula": "tam_mcad / 1000",
+      "unit": "CAD billion"
+     }
+    ],
+    "output": "tam"
+   }
+  ]
+ },
+ "overrides": {},
+ "summary": {
+  "template_id": "staffing_canada",
+  "base_year": 2025,
+  "currency": "CAD",
+  "output_unit": "CAD billion, nominal, per year",
+  "methods": {
+   "top_down": {
+    "result": {
+     "id": "top_down",
+     "name": "A \u00b7 Supply-side (StatCan industry revenue)",
+     "approach": "top-down",
+     "value": 21.8015469,
+     "unit": "CAD billion",
+     "steps": [
+      {
+       "id": "staffing_rev_2024",
+       "label": "Staffing & recruitment revenue, 2024",
+       "formula": "revenue_2024 * staffing_share",
+       "substituted": "24,300 * 0.909",
+       "value": 22088.7,
+       "unit": "CAD million",
+       "note": ""
+      },
+      {
+       "id": "growth_factor",
+       "label": "Growth 2024 \u2192 base year",
+       "formula": "(1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)",
+       "substituted": "(1 + -0.013) ** min(max(2025 - 2024, 0), 1) * (1 + 0) ** max(2025 - 2025, 0)",
+       "value": 0.987,
+       "unit": "\u00d7",
+       "note": ""
+      },
+      {
+       "id": "tam_mcad",
+       "label": "TAM in base-year dollars",
+       "formula": "staffing_rev_2024 * growth_factor",
+       "substituted": "22,089 * 0.987",
+       "value": 21801.5469,
+       "unit": "CAD million",
+       "note": ""
+      },
+      {
+       "id": "tam",
+       "label": "TAM",
+       "formula": "tam_mcad / 1000",
+       "substituted": "21,802 / 1000",
+       "value": 21.8015469,
+       "unit": "CAD billion",
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "missing": [],
+     "used_inputs": [
+      "growth_2025",
+      "growth_after_2025",
+      "revenue_2024",
+      "staffing_share"
+     ]
+    },
+    "range": {
+     "low": 21.432599999999997,
+     "base": 21.8015469,
+     "high": 22.356
+    },
+    "tornado": [
+     {
+      "input": "staffing_share",
+      "label": "Share of sales from temporary staffing + permanent placement & contract staffing",
+      "kind": "derived",
+      "low_input": 0.9,
+      "high_input": 0.92,
+      "tam_at_low": 21.58569,
+      "tam_at_high": 22.065372,
+      "swing": 0.4796820000000004,
+      "base": 21.8015469
+     },
+     {
+      "input": "growth_2025",
+      "label": "Change in operating revenue, 2025",
+      "kind": "estimate",
+      "low_input": -0.02,
+      "high_input": 0.0,
+      "tam_at_low": 21.646926,
+      "tam_at_high": 22.0887,
+      "swing": 0.4417739999999988,
+      "base": 21.8015469
+     },
+     {
+      "input": "growth_after_2025",
+      "label": "Nominal growth after 2025",
+      "kind": "assumption",
+      "low_input": -0.03,
+      "high_input": 0.03,
+      "tam_at_low": 21.8015469,
+      "tam_at_high": 21.8015469,
+      "swing": 0.0,
+      "base": 21.8015469
+     }
+    ],
+    "mc": {
+     "n": 3000,
+     "p10": 21.696901400371523,
+     "p50": 21.858937817816294,
+     "p90": 22.039914170529563,
+     "mean": 21.864032577726867,
+     "seed": 42,
+     "ranged_inputs": [
+      "growth_2025",
+      "growth_after_2025",
+      "staffing_share"
+     ]
+    },
+    "evidence_mix": {
+     "derived": 0.5205696202531654,
+     "estimate": 0.47943037974683456
+    },
+    "usd": 15.60262427538825
+   },
+   "bottom_up": {
+    "result": {
+     "id": "bottom_up",
+     "name": "B \u00b7 Workforce (agency payroll \u00f7 payroll share)",
+     "approach": "bottom-up",
+     "value": 18.007646856803255,
+     "unit": "CAD billion",
+     "steps": [
+      {
+       "id": "employees_nov2024",
+       "label": "Payroll employees in employment services, Nov 2024 (level worked out from the reported change)",
+       "formula": "emp_decline_abs / emp_decline_pct - emp_decline_abs",
+       "substituted": "26,400 / 0.124 - 26,400",
+       "value": 186503.2258064516,
+       "unit": "employees",
+       "note": ""
+      },
+      {
+       "id": "wage_bill",
+       "label": "Wage bill incl. benefits, 2024",
+       "formula": "employees_nov2024 * hourly_wage_2024 * annual_hours * benefits_uplift / 1000000",
+       "substituted": "186,503 * 28.28 * 1,742 * 1.12 / 1000000",
+       "value": 10290.39217399742,
+       "unit": "CAD million",
+       "note": ""
+      },
+      {
+       "id": "payroll_share_of_revenue",
+       "label": "Payroll as share of revenue, 2024",
+       "formula": "wages_share_of_expenses * expenses_2024 / revenue_2024",
+       "substituted": "0.537 * 23,200 / 24,300",
+       "value": 0.5126913580246915,
+       "unit": "share",
+       "note": ""
+      },
+      {
+       "id": "implied_revenue_2024",
+       "label": "Implied industry revenue, 2024",
+       "formula": "wage_bill / payroll_share_of_revenue",
+       "substituted": "10,290 / 0.5127",
+       "value": 20071.319738340175,
+       "unit": "CAD million",
+       "note": ""
+      },
+      {
+       "id": "growth_factor",
+       "label": "Growth 2024 \u2192 base year",
+       "formula": "(1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)",
+       "substituted": "(1 + -0.013) ** min(max(2025 - 2024, 0), 1) * (1 + 0) ** max(2025 - 2025, 0)",
+       "value": 0.987,
+       "unit": "\u00d7",
+       "note": ""
+      },
+      {
+       "id": "tam_mcad",
+       "label": "TAM \u2013 staffing lines, base year",
+       "formula": "implied_revenue_2024 * staffing_share * growth_factor",
+       "substituted": "20,071 * 0.909 * 0.987",
+       "value": 18007.646856803254,
+       "unit": "CAD million",
+       "note": ""
+      },
+      {
+       "id": "tam",
+       "label": "TAM",
+       "formula": "tam_mcad / 1000",
+       "substituted": "18,008 / 1000",
+       "value": 18.007646856803255,
+       "unit": "CAD billion",
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "missing": [],
+     "used_inputs": [
+      "annual_hours",
+      "benefits_uplift",
+      "emp_decline_abs",
+      "emp_decline_pct",
+      "expenses_2024",
+      "growth_2025",
+      "growth_after_2025",
+      "hourly_wage_2024",
+      "revenue_2024",
+      "staffing_share",
+      "wages_share_of_expenses"
+     ]
+    },
+    "range": {
+     "low": 14.29087759067741,
+     "base": 18.007646856803255,
+     "high": 21.011185538782385
+    },
+    "tornado": [
+     {
+      "input": "annual_hours",
+      "label": "Average paid hours per agency employee per year",
+      "kind": "estimate",
+      "low_input": 1500,
+      "high_input": 1850,
+      "tam_at_low": 15.506010496673298,
+      "tam_at_high": 19.124079612563737,
+      "swing": 3.618069115890439,
+      "base": 18.007646856803255
+     },
+     {
+      "input": "benefits_uplift",
+      "label": "Employer benefits & payroll taxes on top of wages",
+      "kind": "assumption",
+      "low_input": 1.05,
+      "high_input": 1.2,
+      "tam_at_low": 16.88216892825305,
+      "tam_at_high": 19.293907346574912,
+      "swing": 2.4117384183218604,
+      "base": 18.007646856803255
+     },
+     {
+      "input": "staffing_share",
+      "label": "Share of sales from temporary staffing + permanent placement & contract staffing",
+      "kind": "derived",
+      "low_input": 0.9,
+      "high_input": 0.92,
+      "tam_at_low": 17.829353323567577,
+      "tam_at_high": 18.22556117520241,
+      "swing": 0.3962078516348342,
+      "base": 18.007646856803255
+     },
+     {
+      "input": "growth_2025",
+      "label": "Change in operating revenue, 2025",
+      "kind": "estimate",
+      "low_input": -0.02,
+      "high_input": 0.0,
+      "tam_at_low": 17.879933049308196,
+      "tam_at_high": 18.24482964215122,
+      "swing": 0.36489659284302434,
+      "base": 18.007646856803255
+     },
+     {
+      "input": "growth_after_2025",
+      "label": "Nominal growth after 2025",
+      "kind": "assumption",
+      "low_input": -0.03,
+      "high_input": 0.03,
+      "tam_at_low": 18.007646856803255,
+      "tam_at_high": 18.007646856803255,
+      "swing": 0.0,
+      "base": 18.007646856803255
+     }
+    ],
+    "mc": {
+     "n": 3000,
+     "p10": 16.45160645584698,
+     "p50": 17.70087762875245,
+     "p90": 18.77094328028161,
+     "mean": 17.649687749256653,
+     "seed": 42,
+     "ranged_inputs": [
+      "annual_hours",
+      "benefits_uplift",
+      "growth_2025",
+      "growth_after_2025",
+      "staffing_share"
+     ]
+    },
+    "evidence_mix": {
+     "estimate": 0.5865141119826006,
+     "assumption": 0.3551420524798262,
+     "derived": 0.05834383553757318
+    },
+    "usd": 12.887459283477604
+   }
+  },
+  "flags": [
+   {
+    "level": "medium",
+    "input": "growth_2025",
+    "message": "Data gap \u2013 Change in operating revenue, 2025: The primary Statistics Canada release for 2025 was not retrieved; this is a trade-press report of it."
+   },
+   {
+    "level": "medium",
+    "input": "benefits_uplift",
+    "message": "Data gap \u2013 Employer benefits & payroll taxes on top of wages: No Canadian source for the benefits loading in staffing firms was retrieved."
+   },
+   {
+    "level": "medium",
+    "input": null,
+    "message": "Method divergence: methods differ by 19% of their mean (review the weakest assumptions)."
+   }
+  ],
+  "primary_method": "top_down",
+  "fx": {
+   "rate": 1.3973,
+   "label": "CAD per USD, annual average",
+   "flag": null
+  }
+ }
+}

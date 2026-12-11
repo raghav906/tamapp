@@ -1,0 +1,119 @@
+id: landscaping_us
+name: Outsourced commercial landscaping services – United States (partial – shows data-gap handling)
+service_category: Landscaping / grounds maintenance services
+naics: "561730 (Landscaping Services)"
+geography: United States
+segment: Commercial & institutional properties
+currency: USD
+output_unit: USD billion, nominal, per year
+base_year: 2025
+base_year_options: [2022, 2023, 2024, 2025]
+primary_method: top_down
+keywords: [landscaping, lawn care, grounds maintenance, groundskeeping, snow removal, gardening, landscape maintenance]
+tam_definition: >
+  Annual spend by U.S. commercial and institutional property owners on contracted landscaping and grounds
+  maintenance (NAICS 561730), nominal USD of the base year. Excludes residential lawn care.
+research_note: >
+  Only the industry revenue has been sourced so far. This template shows how the tool flags missing
+  data: paste a source into the AI Research tab to fill the commercial share, or type a value as an override.
+
+inputs:
+  - id: sas_revenue_2022
+    label: Landscaping services revenue, employer firms, 2022
+    value: 130672
+    unit: USD million
+    kind: sourced
+    data_year: 2022
+    editable: false
+    source:
+      title: "Total Revenue for Landscaping Services, All Establishments, Employer Firms (REVEF56173ALLEST)"
+      publisher: U.S. Census Bureau, Service Annual Survey (via FRED)
+      url: https://fred.stlouisfed.org/series/REVEF56173ALLEST
+      data_date: "2022 annual; series last updated 2024-01-31"
+      accessed: "2026-12-10"
+      quote: "2022: 130,672 (Millions of Dollars)"
+
+  - id: commercial_share
+    label: Share of landscaping revenue from commercial / institutional clients
+    value: null
+    low: null
+    high: null
+    unit: share (0-1)
+    kind: missing
+    editable: true
+    min: 0.1
+    max: 0.9
+    step: 0.01
+    gap: Not yet sourced. Look for Census product-line (NAPCS) data for NAICS 561730 or an industry association survey.
+
+  - id: nominal_growth
+    label: Nominal revenue growth after 2022
+    value: 0.04
+    low: 0.02
+    high: 0.07
+    unit: per year
+    kind: assumption
+    editable: true
+    min: -0.05
+    max: 0.15
+    step: 0.005
+    notes: Placeholder covering price and volume together, as no landscaping PPI has been loaded yet.
+
+  - id: commercial_acres
+    label: Maintained commercial / institutional grounds
+    value: null
+    unit: acres
+    kind: missing
+    editable: true
+    min: 0
+    max: 100000000
+    step: 1000
+    gap: No national source identified yet.
+
+  - id: spend_per_acre
+    label: Annual contract maintenance spend per acre
+    value: null
+    unit: USD per acre per year
+    kind: missing
+    editable: true
+    min: 0
+    max: 100000
+    step: 100
+    gap: No public benchmark identified yet.
+
+methods:
+  - id: top_down
+    name: "A · Supply-side (industry revenue)"
+    approach: top-down
+    unit: USD billion
+    rationale: Official industry revenue × commercial share, rolled forward with a nominal growth assumption.
+    steps:
+      - id: commercial_rev_2022
+        label: Commercial landscaping revenue, 2022
+        formula: sas_revenue_2022 * commercial_share
+        unit: USD million
+      - id: tam_musd
+        label: Rolled forward to base year
+        formula: commercial_rev_2022 * (1 + nominal_growth) ** (base_year - 2022)
+        unit: USD million
+      - id: tam
+        label: TAM
+        formula: tam_musd / 1000
+        unit: USD billion
+    output: tam
+
+  - id: bottom_up
+    name: "B · Demand-side (acres × spend per acre)"
+    approach: bottom-up
+    unit: USD billion
+    rationale: Physical stock of maintained grounds times annual contract spend per acre.
+    steps:
+      - id: tam_musd
+        label: TAM in USD million
+        formula: commercial_acres * spend_per_acre / 1000000
+        unit: USD million
+      - id: tam
+        label: TAM
+        formula: tam_musd / 1000
+        unit: USD billion
+    output: tam

@@ -1,0 +1,31 @@
+id: industrial_automation_de
+name: Industrial automation systems (Germany)
+geography: Germany
+segment: Automation equipment and system integration for manufacturing; specify inclusion of software and services
+currency: EUR
+output_unit: bn
+base_year: 2025
+keywords: [industrial automation, robotics, control systems, manufacturing, Germany]
+tam_definition: Annual German manufacturing spending on industrial automation systems. Define included hardware, software, integration, and maintenance so the two methods use the same boundary.
+primary_method: factory_investment
+inputs:
+  - {id: eligible_factories, label: Eligible manufacturing sites, value: null, low: null, high: null, unit: sites, kind: missing, editable: true, min: 0, max: 10000000, step: 100, gap: Define eligible manufacturing establishments and source a consistent facility count.}
+  - {id: annual_automation_spend_per_site, label: Annual automation spend per site, value: null, low: null, high: null, unit: EUR/site/year, kind: missing, editable: true, min: 0, max: 1000000000, step: 10000, gap: Source annual automation investment per eligible facility, not cumulative installed-base value.}
+  - {id: manufacturing_capex, label: German manufacturing capital expenditure, value: null, low: null, high: null, unit: EUR/year, kind: missing, editable: true, min: 0, max: 1000000000000, step: 1000000, gap: Source annual manufacturing capex for the base year and included industries.}
+  - {id: automation_capex_share, label: Automation share of manufacturing capex, value: null, low: null, high: null, unit: share, kind: missing, editable: true, min: 0, max: 1, step: 0.01, gap: Source automation's share of manufacturing capex using a documented definition.}
+methods:
+  - id: factory_investment
+    name: Manufacturing sites × spend
+    approach: Bottom-up annual spend from eligible manufacturing facilities.
+    unit: EUR bn
+    steps:
+      - {id: tam_bn, label: Annual automation spend, formula: eligible_factories * annual_automation_spend_per_site / 1000000000, unit: EUR bn}
+    output: tam_bn
+  - id: capex_share
+    name: Manufacturing capex share
+    approach: Top-down estimate from annual manufacturing capital expenditure.
+    unit: EUR bn
+    steps:
+      - {id: automation_spend, label: Automation spend, formula: manufacturing_capex * automation_capex_share, unit: EUR/year}
+      - {id: tam_bn, label: Annual automation spend, formula: automation_spend / 1000000000, unit: EUR bn}
+    output: tam_bn

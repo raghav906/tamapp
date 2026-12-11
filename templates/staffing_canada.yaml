@@ -1,0 +1,290 @@
+id: staffing_canada
+name: Outsourced staffing & recruitment services – Canada
+service_category: Staffing and recruitment (temporary staffing, permanent placement, contract staffing)
+naics: "5613 (Employment services, NAICS Canada 2017)"
+geography: Canada
+segment: Employers buying temporary staffing, permanent placement and contract staffing
+currency: CAD
+fx_series: fx
+output_unit: CAD billion, nominal, per year
+base_year: 2025
+base_year_options: [2024, 2025, 2026]
+primary_method: top_down
+keywords: [staffing, recruitment, recruiting, temp agency, temporary staffing, temporary help, employment services, placement, headhunting, executive search, contract staffing, manpower]
+tam_definition: >
+  Annual spend by employers in Canada on staffing and recruitment services bought from employment
+  services firms (NAICS 5613): temporary staffing, permanent placement and contract staffing, in nominal
+  Canadian dollars of the base year (USD equivalent shown at the annual average exchange rate).
+  Excludes the "other services" line, such as HR outsourcing.
+research_note: >
+  Inputs researched on 2026-12-10 with an AI assistant using web search; every sourced figure was
+  checked against the linked page. Shows the tool on a non-U.S. geography with its own currency, statistics
+  agency and exchange-rate conversion.
+
+inputs:
+  # ---------------- Method A ----------------
+  - id: revenue_2024
+    label: Employment services operating revenue, 2024
+    value: 24300
+    unit: CAD million
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Employment services, 2024 (The Daily)"
+      publisher: Statistics Canada
+      url: https://www150.statcan.gc.ca/daily-quotidien/251017/dq251017d-eng.htm
+      data_date: "Released 2025-10-17"
+      accessed: "2026-12-10"
+      quote: "Operating revenue, employment services $24.3 billion 2024"
+
+  - id: staffing_share
+    label: Share of sales from temporary staffing + permanent placement & contract staffing
+    value: 0.909
+    low: 0.90
+    high: 0.92
+    unit: share (0-1)
+    kind: derived
+    data_year: 2024
+    editable: true
+    min: 0.7
+    max: 1.0
+    step: 0.001
+    source:
+      title: "Employment services in 2024: A turning point in the staffing industry"
+      publisher: Statistics Canada
+      url: https://www.statcan.gc.ca/o1/en/app/8602-employment-services-2024-turning-point-staffing-industry
+      data_date: "Released 2025-10-17"
+      accessed: "2026-12-10"
+      quote: "Temporary staffing services continued to represent the largest portion of total sales, though their share declined slightly to 48.2% in 2024."
+    notes: "48.2% temporary staffing + 42.7% permanent placement and contract staffing = 90.9%; the other 9.1% ('other services') is excluded."
+
+  - id: growth_2025
+    label: Change in operating revenue, 2025
+    value: -0.013
+    low: -0.02
+    high: 0.0
+    unit: per year
+    kind: estimate
+    data_year: 2025
+    editable: true
+    min: -0.1
+    max: 0.1
+    step: 0.001
+    source:
+      title: "Softening Canadian labor market hits employment services a second year"
+      publisher: Staffing Industry Analysts (reporting Statistics Canada)
+      url: https://www.staffingindustry.com/news/global-daily-news/softening-canadian-labor-market-hits-employment-services-second-year
+      data_date: "Statistics Canada release of Oct 2026, as reported"
+      accessed: "2026-12-10"
+      quote: "Operating revenue fell 1.3% last year to C$23.89 billion (US$17.45 billion)"
+    gap: The primary Statistics Canada release for 2025 was not retrieved; this is a trade-press report of it.
+
+  - id: growth_after_2025
+    label: Nominal growth after 2025
+    value: 0.0
+    low: -0.03
+    high: 0.03
+    unit: per year
+    kind: assumption
+    editable: true
+    min: -0.1
+    max: 0.1
+    step: 0.0025
+    notes: Only used for base year 2026. Revenue fell in 2024 and 2025 as job vacancies dropped; base case flat.
+
+  # ---------------- Method B ----------------
+  - id: emp_decline_abs
+    label: Fall in employment-services payroll employment, Jan 2023 → Nov 2024
+    value: 26400
+    unit: employees
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Payroll employment, earnings and hours, and job vacancies, December 2024 (The Daily)"
+      publisher: Statistics Canada (SEPH)
+      url: https://www150.statcan.gc.ca/n1/daily-quotidien/250227/dq250227b-eng.htm
+      data_date: "Released 2025-02-27"
+      accessed: "2026-12-10"
+      quote: "This decline was largely attributable to the employment services industry group (-26,400; -12.4%)."
+    notes: The release gives the change, not the level; the level is worked out in the calculation trail.
+
+  - id: emp_decline_pct
+    label: Same fall as a percentage
+    value: 0.124
+    unit: share (0-1)
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Payroll employment, earnings and hours, and job vacancies, December 2024 (The Daily)"
+      publisher: Statistics Canada (SEPH)
+      url: https://www150.statcan.gc.ca/n1/daily-quotidien/250227/dq250227b-eng.htm
+      data_date: "Released 2025-02-27"
+      accessed: "2026-12-10"
+      quote: "This decline was largely attributable to the employment services industry group (-26,400; -12.4%)."
+
+  - id: hourly_wage_2024
+    label: Average hourly wage, employment services, 2024
+    value: 28.28
+    unit: CAD per hour
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Salaries and wages – Employment services (5613), from Statistics Canada table 14-10-0206-01"
+      publisher: Innovation, Science and Economic Development Canada (Canadian Industry Statistics)
+      url: https://ised-isde.canada.ca/app/ixb/cis/salaries-salaires/5613
+      data_date: "2024"
+      accessed: "2026-12-10"
+      quote: "The average hourly wage paid in this industry is $28.28 an hour for 2024."
+
+  - id: annual_hours
+    label: Average paid hours per agency employee per year
+    value: 1742
+    low: 1500
+    high: 1850
+    unit: hours per year
+    kind: estimate
+    data_year: 2024
+    editable: true
+    min: 1000
+    max: 2100
+    step: 10
+    source:
+      title: "Payroll employment, earnings and hours, and job vacancies, November 2024"
+      publisher: Statistics Canada (SEPH)
+      url: https://www.statcan.gc.ca/o1/en/app/7703-payroll-employment-earnings-and-hours-and-job-vacancies-november-2024
+      data_date: "November 2024"
+      accessed: "2026-12-10"
+      quote: "In November, average weekly hours worked (33.5 hours) were little changed"
+    notes: "Proxy: all-industry average 33.5 h/week × 52 = 1,742. Agency workers may work fewer hours, hence the lower bound of 1,500."
+
+  - id: benefits_uplift
+    label: Employer benefits & payroll taxes on top of wages
+    value: 1.12
+    low: 1.05
+    high: 1.20
+    unit: ratio
+    kind: assumption
+    editable: true
+    min: 1.0
+    max: 1.4
+    step: 0.01
+    notes: StatCan's expense line includes benefits while the hourly wage does not; this puts them on the same basis.
+    gap: No Canadian source for the benefits loading in staffing firms was retrieved.
+
+  - id: wages_share_of_expenses
+    label: Salaries, wages, commissions & benefits as share of operating expenses, 2024
+    value: 0.537
+    unit: share (0-1)
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Employment services in 2024: A turning point in the staffing industry"
+      publisher: Statistics Canada
+      url: https://www.statcan.gc.ca/o1/en/app/8602-employment-services-2024-turning-point-staffing-industry
+      data_date: "Released 2025-10-17"
+      accessed: "2026-12-10"
+    notes: "Page states salaries, wages, commissions and benefits were the largest expense category at 53.7% of operating expenses in 2024."
+
+  - id: expenses_2024
+    label: Employment services operating expenses, 2024
+    value: 23200
+    unit: CAD million
+    kind: sourced
+    data_year: 2024
+    editable: false
+    source:
+      title: "Employment services, 2024 (The Daily)"
+      publisher: Statistics Canada
+      url: https://www150.statcan.gc.ca/daily-quotidien/251017/dq251017d-eng.htm
+      data_date: "Released 2025-10-17"
+      accessed: "2026-12-10"
+      quote: "Operating expenses in the industry group declined 0.8% to $23.2 billion in 2024"
+
+series:
+  fx:
+    label: CAD per USD, annual average
+    unit: CAD per USD
+    extrapolate: flat
+    source:
+      title: "Canadian Dollars to U.S. Dollar Spot Exchange Rate (AEXCAUS)"
+      publisher: Board of Governors of the Federal Reserve System (via FRED)
+      url: https://fred.stlouisfed.org/series/AEXCAUS
+      data_date: "Annual; updated 2026-01-05"
+      accessed: "2026-12-10"
+    annual:
+      2022: 1.3014
+      2023: 1.3494
+      2024: 1.3699
+      2025: 1.3973
+
+methods:
+  - id: top_down
+    name: "A · Supply-side (StatCan industry revenue)"
+    approach: top-down
+    unit: CAD billion
+    rationale: >
+      Statistics Canada's operating revenue for employment services, restricted to the staffing and
+      recruitment service lines and rolled forward with the reported 2025 change.
+    steps:
+      - id: staffing_rev_2024
+        label: Staffing & recruitment revenue, 2024
+        formula: revenue_2024 * staffing_share
+        unit: CAD million
+      - id: growth_factor
+        label: Growth 2024 → base year
+        formula: (1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)
+        unit: ×
+      - id: tam_mcad
+        label: TAM in base-year dollars
+        formula: staffing_rev_2024 * growth_factor
+        unit: CAD million
+      - id: tam
+        label: TAM
+        formula: tam_mcad / 1000
+        unit: CAD billion
+    output: tam
+
+  - id: bottom_up
+    name: "B · Workforce (agency payroll ÷ payroll share)"
+    approach: bottom-up
+    unit: CAD billion
+    rationale: >
+      Starts from the people staffing firms employ (SEPH payroll employment) × hours × wage, grosses
+      the wage bill up to revenue using the industry's payroll-to-revenue ratio, then keeps the staffing lines.
+      The headcount and wage come from a different survey than Method A. The payroll ratio comes from the
+      same survey, so the two methods are only partly independent.
+    steps:
+      - id: employees_nov2024
+        label: Payroll employees in employment services, Nov 2024 (level worked out from the reported change)
+        formula: emp_decline_abs / emp_decline_pct - emp_decline_abs
+        unit: employees
+      - id: wage_bill
+        label: Wage bill incl. benefits, 2024
+        formula: employees_nov2024 * hourly_wage_2024 * annual_hours * benefits_uplift / 1000000
+        unit: CAD million
+      - id: payroll_share_of_revenue
+        label: Payroll as share of revenue, 2024
+        formula: wages_share_of_expenses * expenses_2024 / revenue_2024
+        unit: share
+      - id: implied_revenue_2024
+        label: Implied industry revenue, 2024
+        formula: wage_bill / payroll_share_of_revenue
+        unit: CAD million
+      - id: growth_factor
+        label: Growth 2024 → base year
+        formula: (1 + growth_2025) ** min(max(base_year - 2024, 0), 1) * (1 + growth_after_2025) ** max(base_year - 2025, 0)
+        unit: ×
+      - id: tam_mcad
+        label: TAM – staffing lines, base year
+        formula: implied_revenue_2024 * staffing_share * growth_factor
+        unit: CAD million
+      - id: tam
+        label: TAM
+        formula: tam_mcad / 1000
+        unit: CAD billion
+    output: tam

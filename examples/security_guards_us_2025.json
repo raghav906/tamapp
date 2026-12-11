@@ -1,0 +1,577 @@
+{
+ "template": {
+  "id": "security_guards_us",
+  "name": "Contract security guard & patrol services \u2013 United States",
+  "service_category": "Security guard and patrol services (manned guarding)",
+  "naics": "561612 (Security Guards and Patrol Services)",
+  "geography": "United States",
+  "segment": "All buyers of contracted guarding (businesses, institutions, government)",
+  "currency": "USD",
+  "output_unit": "USD billion, nominal, per year",
+  "base_year": 2025,
+  "base_year_options": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "primary_method": "top_down",
+  "keywords": [
+   "security guard",
+   "security guards",
+   "guarding",
+   "manned guarding",
+   "patrol",
+   "security services",
+   "security officer",
+   "bodyguard",
+   "contract security"
+  ],
+  "tam_definition": "Annual spend in the U.S. on security guard and patrol services bought from contract security firms (NAICS 561612), in nominal USD of the base year. Excludes in-house (proprietary) guards, alarm/ monitoring systems (NAICS 561621) and armored cars.\n",
+  "research_note": "Inputs researched on 2026-12-10 with an AI assistant using web search; every sourced figure was checked against the linked page. The workforce method uses BLS occupational data, which is independent of the Census revenue survey used by the top-down method.\n",
+  "inputs": [
+   {
+    "id": "sas_revenue_2022",
+    "label": "Security guard & patrol services revenue, employer firms, 2022",
+    "value": 32222,
+    "unit": "USD million",
+    "kind": "sourced",
+    "data_year": 2022,
+    "editable": false,
+    "source": {
+     "title": "Total Revenue for Security Guards and Patrol Services, All Establishments, Employer Firms (REVEF561612ALLEST)",
+     "publisher": "U.S. Census Bureau, Service Annual Survey (via FRED)",
+     "url": "https://fred.stlouisfed.org/series/REVEF561612ALLEST",
+     "data_date": "2022 annual; series last updated 2024-01-31",
+     "accessed": "2026-12-10",
+     "quote": "2022: 32,222 (Millions of Dollars)"
+    },
+    "notes": "Latest published year (the survey moved into AIES). 2018 value was 28,724."
+   },
+   {
+    "id": "real_growth",
+    "label": "Real (volume) growth of contract guarding after 2022",
+    "value": 0.0,
+    "low": -0.016,
+    "high": 0.015,
+    "unit": "per year",
+    "kind": "assumption",
+    "editable": true,
+    "min": -0.05,
+    "max": 0.06,
+    "step": 0.0025,
+    "source": {
+     "title": "Derived: SAS revenue 2018\u21922022 (28,724\u219232,222) deflated by PPI 561612 (121.88\u2192146.14); BLS projects guard employment roughly flat 2024\u201334",
+     "publisher": "U.S. Census Bureau / BLS",
+     "url": "https://www.bls.gov/ooh/Protective-Service/Security-guards.htm",
+     "data_date": "2018-2022; OOH projections 2024-34",
+     "accessed": "2026-12-10"
+    },
+    "notes": "Real revenue fell about 1.6%/yr in 2018-2022 (nominal +12% against prices +20%), and BLS projects only +5,100 jobs over 2024-34. Base case flat; low case keeps the 2018-22 trend.\n"
+   },
+   {
+    "id": "contract_guards_2023",
+    "label": "Security guards employed by investigation & security services firms, May 2023",
+    "value": 735430,
+    "unit": "workers",
+    "kind": "sourced",
+    "data_year": 2023,
+    "editable": false,
+    "source": {
+     "title": "Occupational Employment and Wages, May 2023 \u2013 33-9032 Security Guards",
+     "publisher": "U.S. Bureau of Labor Statistics (OEWS)",
+     "url": "https://www.bls.gov/oes/2023/may/oes339032.htm",
+     "data_date": "May 2023",
+     "accessed": "2026-12-10",
+     "quote": "Investigation and Security Services | 735,430 | 73.69 | $ 18.64 | $ 38,770"
+    },
+    "notes": "Guards on contract firms' payrolls = guards supplied to clients. In-house guards (hospitals, retail, schools) are excluded on purpose. NAICS 5616 also contains investigators and armored car firms, but their guard headcount is small.\n"
+   },
+   {
+    "id": "guard_hourly_wage_2023",
+    "label": "Mean hourly wage of contract security guards, May 2023",
+    "value": 18.64,
+    "unit": "USD per hour",
+    "kind": "sourced",
+    "data_year": 2023,
+    "editable": false,
+    "source": {
+     "title": "Occupational Employment and Wages, May 2023 \u2013 33-9032 Security Guards",
+     "publisher": "U.S. Bureau of Labor Statistics (OEWS)",
+     "url": "https://www.bls.gov/oes/2023/may/oes339032.htm",
+     "data_date": "May 2023",
+     "accessed": "2026-12-10",
+     "quote": "Investigation and Security Services | 735,430 | 73.69 | $ 18.64 | $ 38,770"
+    }
+   },
+   {
+    "id": "paid_hours",
+    "label": "Average paid hours per contract guard per year",
+    "value": 1800,
+    "low": 1600,
+    "high": 2080,
+    "unit": "hours per year",
+    "kind": "assumption",
+    "editable": true,
+    "min": 1200,
+    "max": 2300,
+    "step": 20,
+    "notes": "OEWS annual wages assume 2,080 hours (full-time, year-round). Many contract guards are part-time or turn over during the year, so the base case uses 1,800 hours; the high case is the 2,080 convention.\n",
+    "gap": "No public source for average hours worked by contract guards was retrieved (CPS/CES hours by detailed industry not fetched)."
+   },
+   {
+    "id": "wage_share_of_bill",
+    "label": "Guard wage as a share of the client bill rate",
+    "value": 0.6,
+    "low": 0.55,
+    "high": 0.65,
+    "unit": "share (0-1)",
+    "kind": "estimate",
+    "editable": true,
+    "min": 0.35,
+    "max": 0.85,
+    "step": 0.01,
+    "source": {
+     "title": "Getting what you pay for with contract guards",
+     "publisher": "SecurityInfoWatch",
+     "url": "https://www.securityinfowatch.com/security-executives/article/12421714/getting-what-you-pay-for-with-contract-guards",
+     "data_date": "Article, undated on page",
+     "accessed": "2026-12-10",
+     "quote": "Normally 55 to 65 percent of the total bill rate is paid to the security officer."
+    },
+    "notes": "Industry trade-press benchmark (secondary). The remaining 35-45% covers payroll taxes, insurance, supervision, overhead and margin."
+   },
+   {
+    "id": "guard_employment_growth",
+    "label": "Change in contract guard headcount after May 2023",
+    "value": 0.0,
+    "low": -0.01,
+    "high": 0.01,
+    "unit": "per year",
+    "kind": "assumption",
+    "editable": true,
+    "min": -0.05,
+    "max": 0.05,
+    "step": 0.0025,
+    "notes": "BLS projects roughly flat guard employment (2024-34). Newer OEWS releases (May 2024/2025) were not retrievable during research."
+   }
+  ],
+  "series": {
+   "ppi": {
+    "label": "PPI \u2013 Security guards and patrol services (NAICS 561612)",
+    "unit": "index, Dec 2004 = 100",
+    "source": {
+     "title": "Producer Price Index by Industry: Security Guards and Patrol Services (PCU561612561612)",
+     "publisher": "U.S. Bureau of Labor Statistics (via FRED)",
+     "url": "https://fred.stlouisfed.org/series/PCU561612561612",
+     "data_date": "Monthly to Sep 2026; last updated 2026-10-15",
+     "accessed": "2026-12-10"
+    },
+    "monthly": {
+     "2018": [
+      121.7,
+      121.3,
+      121.2,
+      121.4,
+      121.8,
+      121.5,
+      122.0,
+      122.0,
+      122.2,
+      122.4,
+      122.5,
+      122.5
+     ],
+     "2022": [
+      142.086,
+      142.2,
+      142.335,
+      143.512,
+      143.701,
+      146.786,
+      146.956,
+      146.86,
+      150.432,
+      151.639,
+      151.584,
+      151.554
+     ],
+     "2023": [
+      153.26,
+      153.383,
+      153.895,
+      154.005,
+      157.195,
+      157.291,
+      157.562,
+      161.668,
+      161.474,
+      162.779,
+      162.452,
+      166.294
+     ],
+     "2024": [
+      170.969,
+      171.936,
+      171.737,
+      172.078,
+      171.851,
+      172.621,
+      172.931,
+      172.873,
+      173.374,
+      174.077,
+      173.91,
+      174.164
+     ],
+     "2025": [
+      175.666,
+      176.742,
+      177.557,
+      176.399,
+      176.475,
+      177.106,
+      177.265,
+      177.691,
+      178.203,
+      178.689,
+      179.364,
+      179.603
+     ],
+     "2026": [
+      180.59,
+      180.108,
+      179.325,
+      179.706,
+      179.752,
+      179.91,
+      180.311,
+      180.013,
+      179.932
+     ]
+    }
+   }
+  },
+  "methods": [
+   {
+    "id": "top_down",
+    "name": "A \u00b7 Supply-side (industry revenue)",
+    "approach": "top-down",
+    "unit": "USD billion",
+    "rationale": "Official Census revenue of contract guard firms, rolled forward with the industry's own producer price index and an explicit volume assumption.\n",
+    "steps": [
+     {
+      "id": "price_factor",
+      "label": "Price escalation 2022 \u2192 base year (PPI ratio)",
+      "formula": "idx(ppi, base_year) / idx(ppi, 2022)",
+      "unit": "\u00d7"
+     },
+     {
+      "id": "volume_factor",
+      "label": "Volume growth 2022 \u2192 base year",
+      "formula": "(1 + real_growth) ** (base_year - 2022)",
+      "unit": "\u00d7"
+     },
+     {
+      "id": "tam_musd",
+      "label": "TAM in base-year dollars",
+      "formula": "sas_revenue_2022 * price_factor * volume_factor",
+      "unit": "USD million"
+     },
+     {
+      "id": "tam",
+      "label": "TAM",
+      "formula": "tam_musd / 1000",
+      "unit": "USD billion"
+     }
+    ],
+    "output": "tam"
+   },
+   {
+    "id": "bottom_up",
+    "name": "B \u00b7 Workforce (guards \u00d7 hours \u00d7 wage \u00f7 wage share)",
+    "approach": "bottom-up",
+    "unit": "USD billion",
+    "rationale": "Rebuilds the market from the guards contract firms actually deploy: headcount \u00d7 paid hours \u00d7 wage gives the guard payroll, which is grossed up to client billings using the typical share of the bill rate paid to the officer. Uses BLS occupational data, independent of the Census revenue survey.\n",
+    "steps": [
+     {
+      "id": "guards_base",
+      "label": "Contract guards in base year",
+      "formula": "contract_guards_2023 * (1 + guard_employment_growth) ** (base_year - 2023)",
+      "unit": "workers"
+     },
+     {
+      "id": "guard_payroll_2023_prices",
+      "label": "Guard wage bill at 2023 pay rates",
+      "formula": "guards_base * guard_hourly_wage_2023 * paid_hours / 1000000",
+      "unit": "USD million"
+     },
+     {
+      "id": "billings_2023_prices",
+      "label": "Client billings at 2023 prices (\u00f7 wage share of bill rate)",
+      "formula": "guard_payroll_2023_prices / wage_share_of_bill",
+      "unit": "USD million"
+     },
+     {
+      "id": "price_factor",
+      "label": "Price escalation 2023 \u2192 base year (PPI ratio)",
+      "formula": "idx(ppi, base_year) / idx(ppi, 2023)",
+      "unit": "\u00d7"
+     },
+     {
+      "id": "tam_musd",
+      "label": "TAM in base-year dollars",
+      "formula": "billings_2023_prices * price_factor",
+      "unit": "USD million"
+     },
+     {
+      "id": "tam",
+      "label": "TAM",
+      "formula": "tam_musd / 1000",
+      "unit": "USD billion"
+     }
+    ],
+    "output": "tam"
+   }
+  ]
+ },
+ "overrides": {},
+ "summary": {
+  "template_id": "security_guards_us",
+  "base_year": 2025,
+  "currency": "USD",
+  "output_unit": "USD billion, nominal, per year",
+  "methods": {
+   "top_down": {
+    "result": {
+     "id": "top_down",
+     "name": "A \u00b7 Supply-side (industry revenue)",
+     "approach": "top-down",
+     "value": 39.01772728021845,
+     "unit": "USD billion",
+     "steps": [
+      {
+       "id": "price_factor",
+       "label": "Price escalation 2022 \u2192 base year (PPI ratio)",
+       "formula": "idx(ppi, base_year) / idx(ppi, 2022)",
+       "substituted": "idx(ppi, 2025) / idx(ppi, 2022)",
+       "value": 1.2109033356159906,
+       "unit": "\u00d7",
+       "note": ""
+      },
+      {
+       "id": "volume_factor",
+       "label": "Volume growth 2022 \u2192 base year",
+       "formula": "(1 + real_growth) ** (base_year - 2022)",
+       "substituted": "(1 + 0) ** (2025 - 2022)",
+       "value": 1.0,
+       "unit": "\u00d7",
+       "note": ""
+      },
+      {
+       "id": "tam_musd",
+       "label": "TAM in base-year dollars",
+       "formula": "sas_revenue_2022 * price_factor * volume_factor",
+       "substituted": "32,222 * 1.211 * 1",
+       "value": 39017.72728021845,
+       "unit": "USD million",
+       "note": ""
+      },
+      {
+       "id": "tam",
+       "label": "TAM",
+       "formula": "tam_musd / 1000",
+       "substituted": "39,018 / 1000",
+       "value": 39.01772728021845,
+       "unit": "USD billion",
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "missing": [],
+     "used_inputs": [
+      "real_growth",
+      "sas_revenue_2022"
+     ]
+    },
+    "range": {
+     "low": 37.17468216870823,
+     "base": 39.01772728021845,
+     "high": 40.799993658571985
+    },
+    "tornado": [
+     {
+      "input": "real_growth",
+      "label": "Real (volume) growth of contract guarding after 2022",
+      "kind": "assumption",
+      "low_input": -0.016,
+      "high_input": 0.015,
+      "tam_at_low": 37.17468216870823,
+      "tam_at_high": 40.799993658571985,
+      "swing": 3.625311489863755,
+      "base": 39.01772728021845
+     }
+    ],
+    "mc": {
+     "n": 3000,
+     "p10": 37.9856759604868,
+     "p50": 39.00170914791166,
+     "p90": 39.99719662954982,
+     "mean": 38.99601952140278,
+     "seed": 42,
+     "ranged_inputs": [
+      "real_growth"
+     ]
+    },
+    "evidence_mix": {
+     "assumption": 1.0
+    }
+   },
+   "bottom_up": {
+    "result": {
+     "id": "bottom_up",
+     "name": "B \u00b7 Workforce (guards \u00d7 hours \u00d7 wage \u00f7 wage share)",
+     "approach": "bottom-up",
+     "value": 46.08949880271694,
+     "unit": "USD billion",
+     "steps": [
+      {
+       "id": "guards_base",
+       "label": "Contract guards in base year",
+       "formula": "contract_guards_2023 * (1 + guard_employment_growth) ** (base_year - 2023)",
+       "substituted": "735,430 * (1 + 0) ** (2025 - 2023)",
+       "value": 735430.0,
+       "unit": "workers",
+       "note": ""
+      },
+      {
+       "id": "guard_payroll_2023_prices",
+       "label": "Guard wage bill at 2023 pay rates",
+       "formula": "guards_base * guard_hourly_wage_2023 * paid_hours / 1000000",
+       "substituted": "735,430 * 18.64 * 1,800 / 1000000",
+       "value": 24675.147360000003,
+       "unit": "USD million",
+       "note": ""
+      },
+      {
+       "id": "billings_2023_prices",
+       "label": "Client billings at 2023 prices (\u00f7 wage share of bill rate)",
+       "formula": "guard_payroll_2023_prices / wage_share_of_bill",
+       "substituted": "24,675 / 0.6",
+       "value": 41125.24560000001,
+       "unit": "USD million",
+       "note": ""
+      },
+      {
+       "id": "price_factor",
+       "label": "Price escalation 2023 \u2192 base year (PPI ratio)",
+       "formula": "idx(ppi, base_year) / idx(ppi, 2023)",
+       "substituted": "idx(ppi, 2025) / idx(ppi, 2023)",
+       "value": 1.1207106031900982,
+       "unit": "\u00d7",
+       "note": ""
+      },
+      {
+       "id": "tam_musd",
+       "label": "TAM in base-year dollars",
+       "formula": "billings_2023_prices * price_factor",
+       "substituted": "41,125 * 1.121",
+       "value": 46089.49880271694,
+       "unit": "USD million",
+       "note": ""
+      },
+      {
+       "id": "tam",
+       "label": "TAM",
+       "formula": "tam_musd / 1000",
+       "substituted": "46,089 / 1000",
+       "value": 46.08949880271694,
+       "unit": "USD billion",
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "missing": [],
+     "used_inputs": [
+      "contract_guards_2023",
+      "guard_employment_growth",
+      "guard_hourly_wage_2023",
+      "paid_hours",
+      "wage_share_of_bill"
+     ]
+    },
+    "range": {
+     "low": 37.06446586793261,
+     "base": 46.08949880271694,
+     "high": 59.268525621572856
+    },
+    "tornado": [
+     {
+      "input": "paid_hours",
+      "label": "Average paid hours per contract guard per year",
+      "kind": "assumption",
+      "low_input": 1600,
+      "high_input": 2080,
+      "tam_at_low": 40.96844338019283,
+      "tam_at_high": 53.25897639425069,
+      "swing": 12.290533014057857,
+      "base": 46.08949880271694
+     },
+     {
+      "input": "wage_share_of_bill",
+      "label": "Guard wage as a share of the client bill rate",
+      "kind": "estimate",
+      "low_input": 0.55,
+      "high_input": 0.65,
+      "tam_at_low": 50.279453239327566,
+      "tam_at_high": 42.54415274096947,
+      "swing": 7.735300498358093,
+      "base": 46.08949880271694
+     },
+     {
+      "input": "guard_employment_growth",
+      "label": "Change in contract guard headcount after May 2023",
+      "kind": "assumption",
+      "low_input": -0.01,
+      "high_input": 0.01,
+      "tam_at_low": 45.17231777654287,
+      "tam_at_high": 47.015897728651545,
+      "swing": 1.8435799521086764,
+      "base": 46.08949880271694
+     }
+    ],
+    "mc": {
+     "n": 3000,
+     "p10": 42.95839391309344,
+     "p50": 46.66944225894965,
+     "p90": 50.90795534094844,
+     "mean": 46.830686677825064,
+     "seed": 42,
+     "ranged_inputs": [
+      "guard_employment_growth",
+      "paid_hours",
+      "wage_share_of_bill"
+     ]
+    },
+    "evidence_mix": {
+     "assumption": 0.6462959324032226,
+     "estimate": 0.3537040675967774
+    }
+   }
+  },
+  "flags": [
+   {
+    "level": "medium",
+    "input": "paid_hours",
+    "message": "Data gap \u2013 Average paid hours per contract guard per year: No public source for average hours worked by contract guards was retrieved (CPS/CES hours by detailed industry not fetched)."
+   },
+   {
+    "level": "medium",
+    "input": null,
+    "message": "Method divergence: methods differ by 17% of their mean (review the weakest assumptions)."
+   }
+  ],
+  "primary_method": "top_down"
+ }
+}

@@ -1,0 +1,285 @@
+id: janitorial_us
+name: Outsourced commercial janitorial services – United States
+service_category: Janitorial / commercial cleaning services
+naics: "561720 (Janitorial Services)"
+geography: United States
+segment: Commercial & institutional (non-residential) buildings
+currency: USD
+output_unit: USD billion, nominal, per year
+base_year: 2025
+base_year_options: [2022, 2023, 2024, 2025, 2026]
+primary_method: top_down
+keywords: [janitorial, cleaning, commercial cleaning, office cleaning, custodial, facility cleaning, contract cleaning, building cleaning, housekeeping]
+tam_definition: >
+  Annual spend by U.S. commercial and institutional building owners/occupiers on janitorial
+  services bought from outside contractors (NAICS 561720), in nominal U.S. dollars of the base year.
+  Excludes residential (household) cleaning, damage restoration, and in-house cleaning staff costs.
+  The bottom-up method also shows the larger "fully-outsourced" pool (all commercial cleaning spend
+  if every building used a contractor) for context.
+research_note: >
+  Inputs researched on 2026-12-10 with an AI assistant using web search; every sourced figure
+  below was checked against the linked page. Figures from FRED are the official Census/BLS series
+  republished by the Federal Reserve Bank of St. Louis.
+
+inputs:
+  # ---------------- Method A: supply-side (top-down) ----------------
+  - id: sas_revenue_2022
+    label: Janitorial services revenue, employer firms, 2022
+    value: 72795
+    unit: USD million
+    kind: sourced
+    data_year: 2022
+    editable: false
+    source:
+      title: "Total Revenue for Janitorial Services, All Establishments, Employer Firms (REVEF56172ALLEST)"
+      publisher: U.S. Census Bureau, Service Annual Survey (via FRED)
+      url: https://fred.stlouisfed.org/series/REVEF56172ALLEST
+      data_date: "2022 annual; series last updated 2024-01-31"
+      accessed: "2026-12-10"
+      quote: "2022: 72,795 (Millions of Dollars)"
+    notes: >
+      Latest year published. The Service Annual Survey has moved into the Annual Integrated
+      Economic Survey (AIES), so later years must be rolled forward. Includes residential cleaning.
+
+  - id: nonresidential_share
+    label: Share of janitorial revenue from commercial (non-residential) clients
+    value: 0.65
+    low: 0.55
+    high: 0.75
+    unit: share (0-1)
+    kind: estimate
+    data_year: 2025
+    editable: true
+    min: 0.3
+    max: 0.95
+    step: 0.01
+    source:
+      title: "Janitorial Services in the US – Market Research Report (public summary)"
+      publisher: IBISWorld
+      url: https://www.ibisworld.com/united-states/industry/janitorial-services/1496/
+      data_date: "Public summary dated March 2025"
+      accessed: "2026-12-10"
+      quote: "Commercial cleaning services account for nearly two-thirds of janitorial companies' revenue"
+    notes: >
+      Secondary source. The free summary was later updated (July 2026) and no longer shows the share,
+      so the range ±10 pts reflects that. Replace with Census product-line data (AIES/Economic Census
+      NAPCS lines for NAICS 561720) when available.
+
+  - id: nonemployer_uplift
+    label: Uplift for non-employer (sole-proprietor) cleaners serving commercial clients
+    value: 0.0
+    low: 0.0
+    high: 0.08
+    unit: share of employer revenue
+    kind: assumption
+    editable: true
+    min: 0.0
+    max: 0.2
+    step: 0.005
+    gap: >
+      Census Nonemployer Statistics 2022 receipts for NAICS 561720 were not retrieved (the Census data
+      API needs a registered key). Base case conservatively counts employer firms only; high case adds 8%.
+    notes: Most sole-proprietor cleaners serve households, so the commercial uplift is likely small.
+
+  - id: real_growth
+    label: Real (volume) growth of commercial janitorial demand after 2022
+    value: 0.02
+    low: 0.0
+    high: 0.046
+    unit: per year
+    kind: assumption
+    editable: true
+    min: -0.03
+    max: 0.08
+    step: 0.0025
+    source:
+      title: "Derived: SAS revenue 2018→2022 (55,336→72,795) deflated by PPI 561720 (144.15→158.68)"
+      publisher: U.S. Census Bureau / BLS via FRED
+      url: https://fred.stlouisfed.org/series/REVEF56172ALLEST
+      data_date: "2018-2022"
+      accessed: "2026-12-10"
+    notes: >
+      2018-2022 real growth worked out from these sourced series is about 4.6%/yr, inflated by
+      pandemic disinfection demand; base case assumes 2%/yr, high case keeps the 4.6% trend.
+
+  # ---------------- Method B: demand-side (bottom-up) ----------------
+  - id: floorspace_2018
+    label: U.S. commercial building floorspace, 2018
+    value: 96423
+    unit: million sq ft
+    kind: sourced
+    data_year: 2018
+    editable: false
+    source:
+      title: "2018 CBECS Table B2 – Summary table: total floorspace"
+      publisher: U.S. Energy Information Administration (EIA)
+      url: https://www.eia.gov/consumption/commercial/data/2018/bc/html/b2.php
+      data_date: "Released Sep 2021, revised Sep 2022"
+      accessed: "2026-12-10"
+      quote: "All buildings | 5,918 | 96,423"
+    notes: CBECS covers buildings over 1,000 sq ft that are mainly non-residential, non-industrial. Next CBECS is for 2024 (pending).
+
+  - id: floorspace_growth
+    label: Annual growth in commercial floorspace after 2018
+    value: 0.0175
+    low: 0.01
+    high: 0.025
+    unit: per year
+    kind: derived
+    editable: true
+    min: 0.0
+    max: 0.04
+    step: 0.0025
+    source:
+      title: "Commercial buildings have gotten larger (CBECS 2018 results)"
+      publisher: U.S. Energy Information Administration
+      url: https://www.eia.gov/todayinenergy/detail.php?id=46118
+      data_date: "2012-2018"
+      accessed: "2026-12-10"
+      quote: "commercial square footage increased by 11% since the CBECS was last conducted in 2012"
+    notes: "(1.11)^(1/6) - 1 = 1.75%/yr, assumed to continue after 2018."
+
+  - id: price_per_sqft_month_2011
+    label: Contract janitorial price, large metro office, 2011
+    value: 0.115
+    low: 0.09
+    high: 0.14
+    unit: USD per sq ft per month
+    kind: estimate
+    data_year: 2011
+    editable: true
+    min: 0.04
+    max: 0.25
+    step: 0.005
+    source:
+      title: "What Does Cleaning Cost? (W. R. Griffin, Cleaning Consultant Services)"
+      publisher: Cleaning & Maintenance Management (CMM)
+      url: https://www.cmmonline.com/articles/what-does-cleaning-cost
+      data_date: "Published 2011-09-09"
+      accessed: "2026-12-10"
+      quote: "9 cents to 14 cents per square foot per month for over 300,000 square feet"
+    notes: >
+      Industry consultant benchmark (midpoint 11.5 cents) for basic janitorial in large metro offices.
+      Rolled forward to the base year with the BLS janitorial PPI. Consumer cost guides (HomeAdvisor/Angi)
+      quote USD 0.10-0.20 per sq ft *per visit* for small offices, which is consistent but not directly comparable.
+
+  - id: cleaning_intensity
+    label: Average cleaning spend per sq ft across all commercial floorspace vs. office benchmark
+    value: 0.6
+    low: 0.4
+    high: 0.8
+    unit: ratio
+    kind: assumption
+    editable: true
+    min: 0.2
+    max: 1.2
+    step: 0.05
+    notes: >
+      Warehouses and storage (about 18% of floorspace), vacant and religious buildings are cleaned far
+      less often than offices; health care and education are cleaned more. Proxy blended ratio.
+    gap: No free public source for janitorial spend per sq ft by building type (BSCAI/CleanLink benchmarks are paywalled).
+
+  - id: outsourced_share
+    label: Share of commercial cleaning that is contracted out (vs. in-house staff)
+    value: 0.5
+    low: 0.35
+    high: 0.65
+    unit: share (0-1)
+    kind: assumption
+    editable: true
+    min: 0.1
+    max: 0.95
+    step: 0.01
+    notes: >
+      Proxy assumption. Contract cleaning dominates offices and retail, while hospitals, schools and
+      government often keep in-house custodians. Sanity check: the supply-side method implies a similar figure.
+    gap: No free national survey of in-house vs. contracted cleaning was found.
+
+series:
+  ppi:
+    label: PPI – Janitorial services (NAICS 561720)
+    unit: index, Dec 1994 = 100
+    source:
+      title: "Producer Price Index by Industry: Janitorial Services (PCU561720561720)"
+      publisher: U.S. Bureau of Labor Statistics (via FRED)
+      url: https://fred.stlouisfed.org/series/PCU561720561720
+      data_date: "Monthly to Oct 2026; last updated 2026-11-13"
+      accessed: "2026-12-10"
+    monthly:
+      2011: [132.0, 132.1, 131.9, 131.9, 132.4, 132.4, 133.1, 133.1, 134.3, 134.3, 134.3, 134.3]
+      2018: [144.0, 143.8, 144.3, 144.3, 144.4, 144.3, 144.4, 143.9, 144.1, 144.1, 144.1, 144.1]
+      2022: [155.263, 156.842, 156.913, 158.545, 159.296, 159.357, 159.838, 159.730, 159.712, 159.231, 158.933, 160.501]
+      2024: [163.017, 163.017, 163.136, 164.814, 167.357, 167.493, 167.775, 167.710, 169.640, 169.652, 169.585, 169.562]
+      2025: [170.888, 171.132, 171.179, 171.309, 178.419, 177.893, 177.962, 178.178, 178.083, 178.715, 178.053, 178.178]
+      2026: [183.032, 187.259, 187.932, 187.942, 187.518, 188.482, 187.823, 188.158, 188.734, 189.663]
+
+methods:
+  - id: top_down
+    name: "A · Supply-side (industry revenue)"
+    approach: top-down
+    unit: USD billion
+    rationale: >
+      Starts from what U.S. janitorial contractors actually bill (official Census revenue), keeps the
+      commercial share, and rolls 2022 forward to the base year with the industry's own price index
+      and an explicit volume-growth assumption. Strongest evidence base; weakest link is the segment share.
+    steps:
+      - id: commercial_rev_2022
+        label: Commercial janitorial revenue, 2022
+        formula: sas_revenue_2022 * nonresidential_share
+        unit: USD million
+      - id: incl_nonemployers_2022
+        label: Add non-employer cleaners
+        formula: commercial_rev_2022 * (1 + nonemployer_uplift)
+        unit: USD million
+      - id: price_factor
+        label: Price escalation 2022 → base year (PPI ratio)
+        formula: idx(ppi, base_year) / idx(ppi, 2022)
+        unit: ×
+      - id: volume_factor
+        label: Volume growth 2022 → base year
+        formula: (1 + real_growth) ** (base_year - 2022)
+        unit: ×
+      - id: tam_musd
+        label: TAM in base-year dollars
+        formula: incl_nonemployers_2022 * price_factor * volume_factor
+        unit: USD million
+      - id: tam
+        label: TAM
+        formula: tam_musd / 1000
+        unit: USD billion
+    output: tam
+
+  - id: bottom_up
+    name: "B · Demand-side (floorspace × price × outsourcing)"
+    approach: bottom-up
+    unit: USD billion
+    rationale: >
+      Builds demand from the physical stock of commercial buildings (EIA CBECS) times a market price per
+      square foot, adjusted for how intensively the average square foot is cleaned and how much of it is
+      contracted out. Independent of the revenue data, so it acts as a cross-check.
+    steps:
+      - id: floorspace_base
+        label: Commercial floorspace in base year
+        formula: floorspace_2018 * (1 + floorspace_growth) ** (base_year - 2018)
+        unit: million sq ft
+      - id: price_annual_2011
+        label: Annual office contract price, 2011
+        formula: price_per_sqft_month_2011 * 12
+        unit: USD per sq ft per year
+      - id: price_annual_base
+        label: Annual office contract price, base year (PPI-escalated)
+        formula: price_annual_2011 * idx(ppi, base_year) / idx(ppi, 2011)
+        unit: USD per sq ft per year
+      - id: full_pool_musd
+        label: All commercial cleaning spend if 100% outsourced (context, not TAM)
+        formula: floorspace_base * price_annual_base * cleaning_intensity
+        unit: USD million
+      - id: tam_musd
+        label: TAM – contracted share
+        formula: full_pool_musd * outsourced_share
+        unit: USD million
+      - id: tam
+        label: TAM
+        formula: tam_musd / 1000
+        unit: USD billion
+    output: tam
