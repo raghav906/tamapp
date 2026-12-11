@@ -13,7 +13,8 @@ TAM Agent turns a question like *"What is the annual TAM for outsourced commerci
 
 Base year 2025, all figures in billions. Each sourced market has an interactive one-pager in `examples/` (`*.html`, with `.csv` audit trail and `.json`), and `examples/index.html` links them. The Canada template shows a different statistics agency, currency and exchange-rate conversion (Federal Reserve annual CAD/USD via FRED).
 
----|---|---|---|
+| Method | Base TAM | Low–High range | P10–P90 |
+|---|---|---|---|
 | A · Supply-side (Census industry revenue × commercial share × PPI × volume) | **USD 55.6 bn** | 44.4 – 74.8 | 52.1 – 62.7 |
 | B · Demand-side (EIA floorspace × price/sq ft × intensity × outsourced share) | **USD 59.6 bn** | 20.7 – 132.4 | 44.7 – 76.0 |
 
